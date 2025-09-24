@@ -3,46 +3,33 @@ package vn.edu.hcmute.fit.ex13;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "users")
+@Table(name = "email_db")
 public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private Long userId;
 
-    private String firstName;
-    private String lastName;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "userid")
+    private Long userid;
+
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    // Getters and Setters
-    public Long getUserId() {
-        return userId;
-    }
+    @Column(name = "firstname")
+    private String firstName;
 
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
+    @Column(name = "lastname")
+    private String lastName;
 
-    public String getFirstName() {
-        return firstName;
-    }
+    // Getters và setters
+    public Long getUserid() { return userid; }
+    public void setUserid(Long userid) { this.userid = userid; }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getLastName() {
-        return lastName;
-    }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
 }
